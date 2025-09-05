@@ -14,32 +14,32 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   DashboardBloc() : super(DashboardState()) {
     List<CustomProductCardModel> staticProductList = [
       CustomProductCardModel(
-          title: ConstantStrings.indrayaniRice,
+          title: 'Indrayani Rice',
           price: ConstantStrings.indrayaniRicePricePerKg,
           imageString: AssetsPath.indrayaniSmall,
           weight: ConstantStrings.indrayaniRiceKg),
       CustomProductCardModel(
-          title: ConstantStrings.indrayaniRice,
+          title: 'Indrayani Rice 2',
+          price: ConstantStrings.indrayaniRicePricePerKg,
+          imageString: AssetsPath.indrayaniLarge,
+          weight: ConstantStrings.indrayaniRiceKg),
+      CustomProductCardModel(
+          title: 'Indrayani Rice 3',
+          price: ConstantStrings.indrayaniRicePricePerKg,
+          imageString: AssetsPath.ambemohar,
+          weight: ConstantStrings.indrayaniRiceKg),
+      CustomProductCardModel(
+          title: 'Indrayani Rice 4',
           price: ConstantStrings.indrayaniRicePricePerKg,
           imageString: AssetsPath.indrayaniSmall,
           weight: ConstantStrings.indrayaniRiceKg),
       CustomProductCardModel(
-          title: ConstantStrings.indrayaniRice,
+          title: 'Indrayani Rice 5',
           price: ConstantStrings.indrayaniRicePricePerKg,
           imageString: AssetsPath.indrayaniSmall,
           weight: ConstantStrings.indrayaniRiceKg),
       CustomProductCardModel(
-          title: ConstantStrings.indrayaniRice,
-          price: ConstantStrings.indrayaniRicePricePerKg,
-          imageString: AssetsPath.indrayaniSmall,
-          weight: ConstantStrings.indrayaniRiceKg),
-      CustomProductCardModel(
-          title: ConstantStrings.indrayaniRice,
-          price: ConstantStrings.indrayaniRicePricePerKg,
-          imageString: AssetsPath.indrayaniSmall,
-          weight: ConstantStrings.indrayaniRiceKg),
-      CustomProductCardModel(
-          title: ConstantStrings.indrayaniRice,
+          title: 'Indrayani Rice 6',
           price: ConstantStrings.indrayaniRicePricePerKg,
           imageString: AssetsPath.indrayaniSmall,
           weight: ConstantStrings.indrayaniRiceKg),

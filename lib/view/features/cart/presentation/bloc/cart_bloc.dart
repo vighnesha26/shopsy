@@ -7,7 +7,6 @@ import '../../../dashboard/data/models/custom_product_card_model.dart';
 import 'cart_event.dart';
 import 'cart_state.dart';
 
-
 class CartBloc extends Bloc<CartEvent, CartState> {
   CartBloc() : super(CartState()) {
     on<CartAddEvent>(onCartAddEvent);
@@ -25,14 +24,14 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     emit(state.copyWith(customProductCardList: j1));
   }
 
-  onIncrementQuantity(IncrementQuantity event, Emitter<CartState> emit) {
+  onIncrementQuantity(IncrementQuantity event, Emitter<CartState> emit) async {
     final updatedList =
         List<CustomProductCardModel>.from(state.customProductCardList);
 
     final product = updatedList[event.index];
     updatedList[event.index] = CustomProductCardModel(
         title: product.title,
-        price: product.price,
+        price: product.price * product.quantity,
         imageString: product.imageString,
         weight: product.weight,
         quantity: product.quantity + 1,
@@ -40,9 +39,19 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         isAddedToCart: !product.isAddedToCart);
 
     emit(state.copyWith(customProductCardList: updatedList));
+    final List<String> jsonListWishList = updatedList
+        .where((p) => p.isWishlisted)
+        .map((p) => jsonEncode(p.toJson()))
+        .toList();
+    await UserPreferences.setAddToWishList(jsonListWishList);
+    final List<String> jsonList = updatedList
+        .where((p) => p.isAddedToCart)
+        .map((p) => jsonEncode(p.toJson()))
+        .toList();
+    await UserPreferences.setAddToCart(jsonList);
   }
 
-  onDecrementQuantity(DecrementQuantity event, Emitter<CartState> emit) {
+  onDecrementQuantity(DecrementQuantity event, Emitter<CartState> emit) async {
     final updatedList =
         List<CustomProductCardModel>.from(state.customProductCardList);
 
@@ -51,7 +60,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     if (product.quantity > 1) {
       updatedList[event.index] = CustomProductCardModel(
           title: product.title,
-          price: product.price,
+          price: product.price * product.quantity,
           imageString: product.imageString,
           weight: product.weight,
           quantity: product.quantity - 1,
@@ -60,13 +69,33 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
 
     emit(state.copyWith(customProductCardList: updatedList));
+    final List<String> jsonListWishList = updatedList
+        .where((p) => p.isWishlisted)
+        .map((p) => jsonEncode(p.toJson()))
+        .toList();
+    await UserPreferences.setAddToWishList(jsonListWishList);
+    final List<String> jsonList = updatedList
+        .where((p) => p.isAddedToCart)
+        .map((p) => jsonEncode(p.toJson()))
+        .toList();
+    await UserPreferences.setAddToCart(jsonList);
   }
 
-  onRemoveFromCart(RemoveFromCart event, Emitter<CartState> emit) {
+  onRemoveFromCart(RemoveFromCart event, Emitter<CartState> emit) async {
     final updatedList =
         List<CustomProductCardModel>.from(state.customProductCardList);
 
     updatedList.removeAt(event.index);
     emit(state.copyWith(customProductCardList: updatedList));
+    final List<String> jsonListWishList = updatedList
+        .where((p) => p.isWishlisted)
+        .map((p) => jsonEncode(p.toJson()))
+        .toList();
+    await UserPreferences.setAddToWishList(jsonListWishList);
+    final List<String> jsonList = updatedList
+        .where((p) => p.isAddedToCart)
+        .map((p) => jsonEncode(p.toJson()))
+        .toList();
+    await UserPreferences.setAddToCart(jsonList);
   }
 }

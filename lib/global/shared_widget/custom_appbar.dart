@@ -19,19 +19,11 @@ PreferredSizeWidget customAppBar({required BuildContext context}) {
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child:
 
-          Row(
-            children: [
-              SizedBox(
-                  height:30,
-                  width: 30,
-                  child: Image.asset(AssetsPath.logo1)),
-              Text(
-                  "Shopsy ",
-                  style:Theme.of(context).textTheme.headlineSmall!.copyWith(
+          Text(
+              "Shopsy ",
+              style:Theme.of(context).textTheme.headlineSmall!.copyWith(
 
-                      fontWeight: FontWeight.w900)
-              ),
-            ],
+                  fontWeight: FontWeight.w900)
           ),
 
         ),
