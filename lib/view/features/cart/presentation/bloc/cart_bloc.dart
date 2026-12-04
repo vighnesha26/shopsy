@@ -15,77 +15,67 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<RemoveFromCart>(onRemoveFromCart);
   }
 
-  onCartAddEvent(CartAddEvent event, Emitter<CartState> emit) async {
+  Future<void> onCartAddEvent(
+    CartAddEvent event,
+    Emitter<CartState> emit,
+  ) async {
     final List<String> jsonList = await UserPreferences.getAddToCart();
-    List<CustomProductCardModel> j1 = jsonList
-        .map((jsonStr) => CustomProductCardModel.fromJson(
-            jsonDecode(jsonStr))) // your fromJson
+    final List<CustomProductCardModel> items = jsonList
+        .map((jsonStr) =>
+            CustomProductCardModel.fromJson(jsonDecode(jsonStr)))
         .toList();
-    emit(state.copyWith(customProductCardList: j1));
+    emit(state.copyWith(customProductCardList: items));
   }
 
-  onIncrementQuantity(IncrementQuantity event, Emitter<CartState> emit) async {
+  Future<void> onIncrementQuantity(
+    IncrementQuantity event,
+    Emitter<CartState> emit,
+  ) async {
     final updatedList =
         List<CustomProductCardModel>.from(state.customProductCardList);
 
     final product = updatedList[event.index];
-    updatedList[event.index] = CustomProductCardModel(
-        title: product.title,
-        price: product.price * product.quantity,
-        imageString: product.imageString,
-        weight: product.weight,
-        quantity: product.quantity + 1,
-        isWishlisted: product.isWishlisted,
-        isAddedToCart: !product.isAddedToCart);
+    updatedList[event.index] = product.copyWith(
+      quantity: product.quantity + 1,
+      isAddedToCart: true,
+    );
 
-    emit(state.copyWith(customProductCardList: updatedList));
-    final List<String> jsonListWishList = updatedList
-        .where((p) => p.isWishlisted)
-        .map((p) => jsonEncode(p.toJson()))
-        .toList();
-    await UserPreferences.setAddToWishList(jsonListWishList);
-    final List<String> jsonList = updatedList
-        .where((p) => p.isAddedToCart)
-        .map((p) => jsonEncode(p.toJson()))
-        .toList();
-    await UserPreferences.setAddToCart(jsonList);
+    await _persistAndEmit(updatedList, emit);
   }
 
-  onDecrementQuantity(DecrementQuantity event, Emitter<CartState> emit) async {
+  Future<void> onDecrementQuantity(
+    DecrementQuantity event,
+    Emitter<CartState> emit,
+  ) async {
     final updatedList =
         List<CustomProductCardModel>.from(state.customProductCardList);
 
     final product = updatedList[event.index];
-
     if (product.quantity > 1) {
-      updatedList[event.index] = CustomProductCardModel(
-          title: product.title,
-          price: product.price * product.quantity,
-          imageString: product.imageString,
-          weight: product.weight,
-          quantity: product.quantity - 1,
-          isWishlisted: product.isWishlisted,
-          isAddedToCart: !product.isAddedToCart);
+      updatedList[event.index] = product.copyWith(
+        quantity: product.quantity - 1,
+        isAddedToCart: true,
+      );
     }
 
-    emit(state.copyWith(customProductCardList: updatedList));
-    final List<String> jsonListWishList = updatedList
-        .where((p) => p.isWishlisted)
-        .map((p) => jsonEncode(p.toJson()))
-        .toList();
-    await UserPreferences.setAddToWishList(jsonListWishList);
-    final List<String> jsonList = updatedList
-        .where((p) => p.isAddedToCart)
-        .map((p) => jsonEncode(p.toJson()))
-        .toList();
-    await UserPreferences.setAddToCart(jsonList);
+    await _persistAndEmit(updatedList, emit);
   }
 
-  onRemoveFromCart(RemoveFromCart event, Emitter<CartState> emit) async {
+  Future<void> onRemoveFromCart(
+    RemoveFromCart event,
+    Emitter<CartState> emit,
+  ) async {
     final updatedList =
         List<CustomProductCardModel>.from(state.customProductCardList);
 
     updatedList.removeAt(event.index);
+    await _persistAndEmit(updatedList, emit);
+  }
+
+  Future<void> _persistAndEmit(
+    List<CustomProductCardModel> updatedList,
+    Emitter<CartState> emit,
+  ) async {
     emit(state.copyWith(customProductCardList: updatedList));
     final List<String> jsonListWishList = updatedList
         .where((p) => p.isWishlisted)

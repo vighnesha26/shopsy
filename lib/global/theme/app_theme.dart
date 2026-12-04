@@ -5,6 +5,7 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../utils/custom_colors.dart';
 
@@ -40,12 +41,12 @@ abstract final class AppTheme {
     visualDensity: FlexColorScheme.comfortablePlatformDensity,
     cupertinoOverrideTheme: const CupertinoThemeData(applyThemeToAll: true),
     useMaterial3: false,
-    fontFamily: 'JioType',
+    fontFamily: GoogleFonts.lato().fontFamily,
   ).copyWith(
     scrollbarTheme: const ScrollbarThemeData().copyWith(
       thumbColor: MaterialStateProperty.all(Colors.grey[600]),
     ),
-    textTheme: TextTheme(
+    textTheme: GoogleFonts.latoTextTheme(TextTheme(
       headlineLarge: TextStyle(
         fontSize: 36,
         color: CustomColors.rgba9898981,
@@ -90,7 +91,7 @@ abstract final class AppTheme {
         fontWeight: FontWeight.w300,
         letterSpacing: 0,
       ),
-    ),
+    )),
   );
 
   // The FlexColorScheme defined dark mode ThemeData.
@@ -131,8 +132,11 @@ abstract final class AppTheme {
     visualDensity: FlexColorScheme.comfortablePlatformDensity,
     cupertinoOverrideTheme: const CupertinoThemeData(applyThemeToAll: true),
     useMaterial3: false,
-    fontFamily: 'JioType',
-  ).copyWith(      scrollbarTheme: const ScrollbarThemeData().copyWith(
-    thumbColor: MaterialStateProperty.all(Colors.grey[600]),
-  ),);
+    fontFamily: GoogleFonts.lato().fontFamily,
+  ).copyWith(
+    scrollbarTheme: const ScrollbarThemeData().copyWith(
+      thumbColor: MaterialStateProperty.all(Colors.grey[600]),
+    ),
+    textTheme: GoogleFonts.latoTextTheme(Typography.material2018().white),
+  );
 }

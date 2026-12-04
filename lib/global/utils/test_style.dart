@@ -16,7 +16,6 @@ class MyCustomTextStyle {
         fontSize: fontSize,
         color: color ?? CustomColors.rgba0001,
         fontWeight: FontWeight.w500,
-        fontFamily: 'JioType',
         fontStyle: style ?? FontStyle.normal ,
 
         decoration: TextDecoration.none);
@@ -29,7 +28,6 @@ class MyCustomTextStyle {
         fontSize: fontSize,
         color: color ?? CustomColors.rgba0001,
         fontWeight: FontWeight.w400,
-        fontFamily: 'JioType',
         fontStyle: style ?? FontStyle.normal ,
         decoration: TextDecoration.none);
   }
@@ -42,7 +40,6 @@ class MyCustomTextStyle {
         fontSize: fontSize,
         color: CustomColors.rgba15602011,
         fontWeight: FontWeight.w500,
-        fontFamily: 'JioType',
         fontStyle: style ?? FontStyle.normal ,
         decoration: TextDecoration.none);
   }
@@ -54,7 +51,6 @@ class MyCustomTextStyle {
         fontSize: fontSize,
         color: color ?? CustomColors.rgba0001,
         fontWeight: FontWeight.w700,
-        fontFamily: 'JioType',
         fontStyle: style ?? FontStyle.normal ,
         decoration: TextDecoration.none);
   }
@@ -65,7 +61,6 @@ class MyCustomTextStyle {
         fontSize: fontSize,
         color: color,
         fontWeight: FontWeight.w300,
-        fontFamily: 'JioType',
         fontStyle: style ?? FontStyle.normal ,
         decoration: TextDecoration.none);
   }
@@ -76,7 +71,6 @@ class MyCustomTextStyle {
         fontSize: fontSize,
         color: color ?? CustomColors.rgba0001,
         fontWeight: FontWeight.normal,
-        fontFamily: 'JioType',
         fontStyle: FontStyle.normal,
         decoration: TextDecoration.none);
   }
@@ -87,7 +81,6 @@ class MyCustomTextStyle {
         fontSize: fontSize,
         color: color ?? CustomColors.rgba0001,
         fontWeight: FontWeight.normal,
-        fontFamily: 'JioType',
         fontStyle: FontStyle.normal,
         decoration: TextDecoration.none);
   }
@@ -100,7 +93,6 @@ class MyCustomTextStyle {
         color: color,
         height: 1,
         fontWeight: FontWeight.w300,
-        fontFamily: 'JioType',
         fontStyle: style ?? FontStyle.normal ,
         decoration: TextDecoration.none);
   }
